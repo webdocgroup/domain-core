@@ -1,0 +1,66 @@
+{
+  "name": "@webdocgroup/domain-core",
+  "version": "2.0.0",
+  "description": "Domain-driven design primitives for TypeScript: aggregates, entities, value objects, commands, queries and events.",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean-dist": "rm -rf dist",
+    "build:esm": "tsc --project tsconfig.esm.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "build:cjs": "tsc --project tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "build": "pnpm run clean-dist && pnpm run build:esm && pnpm run build:cjs",
+    "lint": "oxlint . && oxfmt --check",
+    "prepublishOnly": "pnpm run build",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test-ci": "vitest run",
+    "format": "oxfmt ."
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webdocgroup/domain-core.git"
+  },
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "aggregate",
+    "entity",
+    "value-object",
+    "command",
+    "query",
+    "domain-event",
+    "cqrs",
+    "typescript"
+  ],
+  "author": "Webdoc",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/webdocgroup/domain-core/issues"
+  },
+  "homepage": "https://github.com/webdocgroup/domain-core#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
